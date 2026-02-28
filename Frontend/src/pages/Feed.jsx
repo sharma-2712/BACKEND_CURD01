@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 import { Edit2, Trash2, Save, X, Clock, User } from "lucide-react"; // npm install lucide-react
-
 const Feed = () => {
   const [posts, setPosts] = useState([]);
   const [editId, setEditId] = useState(null);
@@ -9,6 +8,7 @@ const Feed = () => {
   const [editCaption, setEditCaption] = useState("");
   const [editImage, setEditImage] = useState(null);
   const [loading, setLoading] = useState(true);
+  const API_URL = import.meta.env.VITE_API_URL;
 
   const fetchPosts = async () => {
     try {
@@ -44,7 +44,7 @@ const Feed = () => {
     formData.append("caption", editCaption);
     if (editImage) formData.append("image", editImage);
 
-    await axios.put(`http://localhost:3000/posts/${id}`, formData);
+    await axios.put(`${API_URL}/posts/${id}`, formData);
     setEditId(null);
     setEditImage(null);
     fetchPosts();

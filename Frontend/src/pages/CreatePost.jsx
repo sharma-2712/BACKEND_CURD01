@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import { Upload, X, PlusCircle, Image as ImageIcon } from "lucide-react"; 
+const API_URL = import.meta.env.VITE_API_URL;
 const CreatePost = () => {
   const navigate = useNavigate(); // 2. Initialize it
   const [name, setName] = useState("");
@@ -32,7 +33,7 @@ const CreatePost = () => {
       formData.append("caption", caption);
       if (image) formData.append("image", image);
 
-      await axios.post("http://localhost:3000/create-post", formData);
+      await axios.post(`${API_URL}/create-post`, formData);
 
     navigate("/feed");
       alert("Post created successfully ✅");

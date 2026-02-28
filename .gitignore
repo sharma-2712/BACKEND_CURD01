@@ -17,8 +17,9 @@ dist-ssr
 build
 
 # Env files
-.env
+Backend/.env
 *.local
+Frontend/.env
 
 # Editor files
 .vscode/*
